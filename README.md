@@ -36,6 +36,21 @@ prompt-vault --db vault.db save summarize --file examples/prompt.txt --tags writ
 
 Try the safe synthetic data under [`examples/`](examples/) or run `prompt-vault --help` for every option.
 
+## Export prompt history
+
+Export all versions of one prompt by its exact name, or omit the name to
+export every version in the vault:
+
+```text
+prompt-vault --db vault.db export summarize > summarize.json
+prompt-vault --db vault.db export > all-prompts.json
+```
+
+The command opens an existing vault read-only. It writes a JSON array to
+standard output in ascending version ID order. Each record includes `id`,
+`name`, `body`, `tags`, and `created`. An empty vault or an unmatched name
+produces `[]`. The export contains the full prompt text, so keep it private.
+
 ## How it works
 
 ```text
